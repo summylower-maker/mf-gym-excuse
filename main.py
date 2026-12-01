@@ -3,6 +3,15 @@
 Reads the single-line excuse from entry.txt next to this script and writes
 it to the output path the grader checks: <MAKEFUN_OUTPUT_DIR>/entry.txt
 (default /output/entry.txt). The output is byte-identical to entry.txt.
+
+Output contract, in plain terms:
+- The grader runs this program with its working directory set to `/`, so the
+  input file is found through this script's own directory, never through a
+  relative path that depends on where the program was launched from.
+- The destination directory comes from the MAKEFUN_OUTPUT_DIR environment
+  variable when set, and falls back to /output; it is created if missing.
+- The written file keeps the trailing newline from entry.txt, so the judge
+  sees exactly one line of text and nothing else.
 """
 
 import os
